@@ -14,14 +14,14 @@ class ScoringAgent:
     
     # Weight configuration
     WEIGHTS = {
-        "relevance": 0.40,
-        "type_confidence": 0.20,
-        "college_confidence": 0.15,
-        "domain_trust": 0.25,
+        "relevance": 0.50,
+        "type_confidence": 0.25,
+        "college_confidence": 0.10,
+        "domain_trust": 0.15,
     }
     
     def __init__(self, threshold: int = None):
-        self.threshold = threshold or settings.final_score_threshold
+        self.threshold = threshold or max(settings.final_score_threshold, 90)
     
     def score(
         self,

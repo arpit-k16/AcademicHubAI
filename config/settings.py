@@ -23,17 +23,19 @@ class Settings(BaseSettings):
     )
     
     # Crawler Settings
-    crawler_max_results_per_query: int = Field(default=10)
+    crawler_max_results_per_query: int = Field(default=25)
     crawler_timeout_seconds: int = Field(default=30)
+    crawler_verify_ssl: bool = Field(default=False)
     crawler_delay_between_requests: float = Field(default=2.0)
     crawler_enable_seed_discovery: bool = Field(default=True)
-    crawler_seed_max_pages: int = Field(default=30)
-    crawler_seed_max_depth: int = Field(default=2)
+    crawler_seed_max_pages: int = Field(default=150)
+    crawler_seed_max_depth: int = Field(default=5)
+    crawler_seed_allow_external_domains: bool = Field(default=True)
     
     # Scoring Thresholds
-    relevance_threshold: float = Field(default=0.5)
-    final_score_threshold: int = Field(default=60)
-    high_confidence_threshold: int = Field(default=75)
+    relevance_threshold: float = Field(default=0.9)
+    final_score_threshold: int = Field(default=90)
+    high_confidence_threshold: int = Field(default=90)
     
     # Trusted Domains
     trusted_domains: str = Field(

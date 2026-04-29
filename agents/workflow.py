@@ -94,7 +94,7 @@ def search_node(state: ResourceDiscoveryState) -> Dict[str, Any]:
     results = agent.search_for_course(
         state["course_code"],
         state["course_name"],
-        settings.crawler_max_results_per_query,
+        max(settings.crawler_max_results_per_query, 25),
         state.get("college_name"),  # Pass college name for targeted search
     )
     

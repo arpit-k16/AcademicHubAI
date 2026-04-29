@@ -12,6 +12,7 @@ from db.database import get_db
 from db import crud
 from agents.workflow import run_discovery_pipeline
 from agents.college_agent import CollegeMatchingAgent
+from config.settings import settings
 
 
 router = APIRouter()
@@ -142,7 +143,7 @@ def process_discovery(
             )
             
             resources_added += 1
-            if resource.get("final_score", 0) >= 70:
+            if resource.get("final_score", 0) >= max(settings.high_confidence_threshold, 90):
                 high_confidence += 1
             
             details.append({

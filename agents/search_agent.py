@@ -10,8 +10,12 @@ import requests
 from bs4 import BeautifulSoup
 from duckduckgo_search import DDGS
 from loguru import logger
+import urllib3
 
 from config.settings import settings
+
+if not settings.crawler_verify_ssl:
+    urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
 
 
 class SearchAgent:
@@ -19,10 +23,13 @@ class SearchAgent:
     
     # Templates without college - focus on PDF files
     QUERY_TEMPLATES = [
-        "{course_code} {course_name} filetype:pdf",
-        "{course_name} notes filetype:pdf",
-        "{course_code} question paper filetype:pdf",
-        "{course_name} syllabus filetype:pdf",
+        "{course_code} {course_name} site:.edu filetype:pdf",
+        "{course_code} {course_name} site:.ac.in filetype:pdf",
+        "{course_code} {course_name} official notes filetype:pdf",
+        "{course_code} {course_name} question paper filetype:pdf",
+        "{course_code} {course_name} syllabus filetype:pdf",
+        "site:nptel.ac.in {course_code} {course_name}",
+        "site:swayam.gov.in {course_name} {course_code}",
     ]
     
     # Templates with college name for targeted search
@@ -253,6 +260,7 @@ class SearchAgent:
                     headers=self._headers,
                     timeout=settings.crawler_timeout_seconds,
                     allow_redirects=True,
+                    verify=settings.crawler_verify_ssl,
                 )
                 if resp.status_code >= 400:
                     continue
@@ -290,7 +298,11 @@ class SearchAgent:
                     combined = f"{link_text} {abs_url.lower()} {page_text[:3000]}"
                     term_hits = sum(1 for t in course_terms if t in combined)
 
-                    if domain and domain not in (parsed.netloc or "").lower():
+                    if (
+                        domain
+                        and not settings.crawler_seed_allow_external_domains
+                        and domain not in (parsed.netloc or "").lower()
+                    ):
                         continue
 
                     is_pdf = abs_url.lower().endswith(".pdf") or ".pdf" in abs_url.lower()

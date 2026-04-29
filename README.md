@@ -110,7 +110,7 @@ Edit `.env` file:
 |----------|-------------|---------|
 | `DATABASE_URL` | PostgreSQL connection | localhost:5432 |
 | `REDIS_URL` | Redis connection | localhost:6379 |
-| `FINAL_SCORE_THRESHOLD` | Min score for review | 60 |
+| `FINAL_SCORE_THRESHOLD` | Min score for review | 90 |
 | `CRAWL_INTERVAL_HOURS` | Auto-crawl frequency | 6 |
 
 ## 📁 Project Structure

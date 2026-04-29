@@ -45,7 +45,7 @@ class TestRelevanceAgent:
             url="https://university.edu/cs101/notes.pdf"
         )
         assert result["is_relevant"] is True
-        assert result["confidence_score"] >= 50
+        assert result["confidence_score"] >= 90
     
     def test_irrelevant_spam_content(self):
         agent = RelevanceAgent()
@@ -122,25 +122,25 @@ class TestDeduplicationAgent:
 
 class TestScoringAgent:
     def test_score_calculation(self):
-        agent = ScoringAgent(threshold=60)
+        agent = ScoringAgent(threshold=90)
         result = agent.score(
-            relevance_score=85,
-            type_confidence=90,
-            college_confidence=80,
+            relevance_score=98,
+            type_confidence=95,
+            college_confidence=90,
             domain="uktech.ac.in"
         )
-        assert result["final_score"] > 60
+        assert result["final_score"] >= 90
         assert result["passes_threshold"] is True
     
     def test_low_score(self):
-        agent = ScoringAgent(threshold=60)
+        agent = ScoringAgent(threshold=90)
         result = agent.score(
             relevance_score=30,
             type_confidence=40,
             college_confidence=20,
             domain="unknown.com"
         )
-        assert result["final_score"] < 60
+        assert result["final_score"] < 90
 
 
 class TestHelpers:

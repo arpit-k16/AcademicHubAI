@@ -6,9 +6,13 @@ import requests
 from typing import Dict, Any, Optional
 from bs4 import BeautifulSoup
 from loguru import logger
+import urllib3
 
 from config.settings import settings
 from utils.helpers import extract_file_type, clean_text
+
+if not settings.crawler_verify_ssl:
+    urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
 
 
 class CrawlAgent:
@@ -41,6 +45,7 @@ class CrawlAgent:
                 headers=self.HEADERS,
                 timeout=self.timeout,
                 allow_redirects=True,
+                verify=settings.crawler_verify_ssl,
             )
             response.raise_for_status()
             

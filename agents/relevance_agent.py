@@ -6,6 +6,8 @@ import re
 from typing import Dict, Any, List
 from loguru import logger
 
+from config.settings import settings
+
 
 class RelevanceAgent:
     """Agent for evaluating resource relevance using rule-based analysis."""
@@ -57,17 +59,18 @@ class RelevanceAgent:
         domain_score = self._check_academic_domain(url_lower)
         
         # Calculate confidence
-        base_score = 30  # Starting score
-        base_score += min(positive_score * 8, 30)  # Max 30 from positives
-        base_score += min(course_match_score * 10, 25)  # Max 25 from course match
+        base_score = 25  # Starting score
+        base_score += min(positive_score * 12, 40)  # Max 40 from positives
+        base_score += min(course_match_score * 15, 35)  # Max 35 from course match
         base_score += domain_score  # 15 for academic domains
-        base_score -= negative_score * 15  # Heavy penalty for spam
+        base_score -= negative_score * 20  # Heavy penalty for spam
         
         # Clamp to 0-100
         confidence_score = max(0, min(100, base_score))
         
         # Determine relevance
-        is_relevant = confidence_score >= 50 and negative_score == 0
+        threshold_score = int(max(settings.relevance_threshold, 0.9) * 100)
+        is_relevant = confidence_score >= threshold_score and negative_score == 0
         
         # Build reason
         reasons = []
